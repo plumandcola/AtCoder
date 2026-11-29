@@ -26,7 +26,7 @@ for b in range(1, 1 << (N+M)):
         for j in range(N+M):
             if ((b >> j) & 1) == 1: continue
             
-            dp[b | 1 << j][j] = min(dp[b | 1 << j][j], dp[b][i] + d[i][j] / 2 ** (b >> N).bit_count())
+            dp[b | (1 << j)][j] = min(dp[b | (1 << j)][j], dp[b][i] + d[i][j] / 2 ** (b >> N).bit_count())
 
 ans = float("inf")
 for b in range(1 << M): #どの宝箱を訪れたか全探索
